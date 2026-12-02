@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Heavyweight | Health, Performance &amp; Longevity Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #072b4d;
+      --navy-deep: #041d35;
+      --crimson: #900c22;
+      --gold: #b89151;
+      --gold-soft: #d9c39b;
+      --offwhite: #f6f4f2;
+      --sand: #efebe6;
+      --ink: #0f172a;
+      --muted: #5b6474;
+      --line: #e3ded7;
+      --white: #ffffff;
+      --radius: 6px;
+      --shadow: 0 24px 60px -24px rgba(7, 43, 77, .28);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    .wrap-narrow { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 112px 0; }
+
+    /* ---------- Type ---------- */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--crimson);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    .eyebrow.center::after { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1, h2, h3 { color: var(--navy); letter-spacing: -.02em; }
+    h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.12; }
+    h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 700; line-height: 1.18; }
+    h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+    .accent { color: var(--crimson); }
+    .lead { font-size: 1.12rem; color: var(--muted); font-weight: 400; }
+    .center { text-align: center; }
+    .section-head { max-width: 720px; margin: 0 auto 64px; text-align: center; }
+    .section-head h2 { margin: 18px 0 16px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--crimson); color: var(--white);
+      padding: 17px 34px; border-radius: 2px;
+      font-size: .88rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      transition: background .25s, transform .25s, box-shadow .25s;
+      box-shadow: 0 12px 28px -12px rgba(144, 12, 34, .55);
+    }
+    .btn:hover { background: #750a1c; transform: translateY(-2px); }
+    .btn .arrow { transition: transform .25s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-note { font-size: .82rem; color: var(--muted); margin-top: 14px; }
+
+    /* ---------- Logo ---------- */
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 36px 0 96px;
+      background:
+        radial-gradient(900px 500px at 90% 0%, rgba(184, 145, 81, .12), transparent 60%),
+        var(--offwhite);
+    }
+    .hero-head { max-width: 1040px; margin: 0 auto; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+    .hero h1 { margin: 14px 0 16px; }
+    .pillars-inline {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-bottom: 32px;
+      font-size: .85rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--navy);
+    }
+    .pillars-inline span { display: inline-flex; align-items: center; gap: 22px; }
+    .pillars-inline span + span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    /* VSL player */
+    .vsl { position: relative; width: 100%; max-width: min(900px, calc((100vh - 360px) * 16 / 9)); min-width: min(100%, 480px); margin: 0 auto; }
+    .vsl::before {
+      content: ""; position: absolute; inset: -16px; z-index: 0;
+      border: 1px solid var(--gold); border-radius: 10px; opacity: .7;
+    }
+    .vsl-frame {
+      position: relative; z-index: 1; aspect-ratio: 16 / 9; overflow: hidden;
+      border-radius: var(--radius); background: var(--navy-deep); box-shadow: var(--shadow);
+    }
+    .vsl-frame video, .vsl-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .vsl-cover {
+      position: absolute; inset: 0; z-index: 2; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: linear-gradient(180deg, rgba(4, 29, 53, .35), rgba(4, 29, 53, .8));
+      color: var(--white); border: 0; font: inherit; transition: opacity .4s;
+    }
+    .vsl-cover.hide { opacity: 0; pointer-events: none; }
+    .vsl-play {
+      width: 92px; height: 92px; border-radius: 50%; background: var(--crimson);
+      display: grid; place-items: center; position: relative;
+      box-shadow: 0 0 0 10px rgba(255, 255, 255, .12); transition: transform .25s;
+    }
+    .vsl-play::after {
+      content: ""; position: absolute; inset: -10px; border-radius: 50%;
+      border: 1px solid rgba(217, 195, 155, .7); animation: pulse 2.4s ease-out infinite;
+    }
+    .vsl-cover:hover .vsl-play { transform: scale(1.06); }
+    .vsl-cover .label { font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); }
+    @keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+    .hero-cta { text-align: center; margin-top: 30px; }
+    .hero-cta .lead { max-width: 640px; margin: 26px auto 0; font-size: 1rem; }
+
+    /* ---------- Problem ---------- */
+    .problem { background: var(--white); }
+    .problem-list {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+      max-width: 960px; margin: 0 auto;
+    }
+    .problem-list li {
+      list-style: none; padding: 30px 28px;
+      border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 16px;
+      font-weight: 500; color: var(--ink);
+    }
+    .problem-list li .x {
+      flex: none; width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(144, 12, 34, .08); color: var(--crimson); font-size: .85rem; font-weight: 700;
+    }
+    .problem-list li em { font-style: normal; text-decoration: line-through; text-decoration-color: rgba(144, 12, 34, .5); text-decoration-thickness: 1.5px; }
+    .problem-turn { margin-top: 72px; text-align: center; }
+    .problem-turn p { color: var(--muted); margin-bottom: 14px; }
+
+    /* ---------- Introducing (dark) ---------- */
+    .intro { position: relative; color: #dfe6ee; overflow: hidden; background: var(--navy-deep); }
+    .intro-bg { position: absolute; inset: 0; z-index: 0; }
+    .intro-bg video { width: 100%; height: 100%; object-fit: cover; opacity: .22; filter: grayscale(30%); }
+    .intro-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(4, 29, 53, .7) 0%, rgba(4, 29, 53, .94) 55%, var(--navy-deep) 100%);
+    }
+    .intro .wrap { position: relative; z-index: 1; }
+    .intro h2, .intro h3 { color: var(--white); }
+    .intro .eyebrow { color: var(--gold-soft); }
+    .intro .section-head p { color: #b8c4d2; }
+    .intro .sub { font-size: 1.25rem; font-weight: 500; color: var(--white); margin-bottom: 18px; }
+    .intro .sub .accent { color: #e05a6f; }
+
+    .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .1); border-radius: var(--radius); overflow: hidden; }
+    .step { grid-column: span 2; padding: 40px 34px 44px; background: rgba(4, 29, 53, .78); transition: background .3s; }
+    .step:nth-child(4), .step:nth-child(5) { grid-column: span 3; }
+    .step:hover { background: rgba(7, 43, 77, .95); }
+    .step .num { font-size: .8rem; font-weight: 600; letter-spacing: .2em; color: var(--gold); margin-bottom: 22px; display: block; }
+    .step h3 { margin-bottom: 14px; }
+    .step p { font-size: .93rem; color: #aab7c6; }
+    .step p + p { margin-top: 10px; }
+
+    .intro-quote {
+      margin: 64px auto 0; max-width: 820px; text-align: center;
+      font-size: 1.35rem; font-weight: 400; font-style: italic; line-height: 1.6; color: var(--white);
+    }
+    .intro-quote::before { content: "“"; display: block; font-size: 4rem; line-height: .6; color: var(--gold); font-style: normal; margin-bottom: 10px; }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials { background: var(--offwhite); }
+    .t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .t-card {
+      background: var(--white); border-radius: var(--radius); padding: 44px 44px 36px;
+      border-top: 3px solid var(--gold); box-shadow: 0 10px 40px -20px rgba(7, 43, 77, .2);
+      display: flex; flex-direction: column;
+    }
+    .stars { color: var(--gold); letter-spacing: 4px; font-size: .95rem; margin-bottom: 22px; }
+    .t-card blockquote { font-size: 1rem; color: #334155; flex: 1; }
+    .t-card footer { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 14px; }
+    .t-card .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold-soft); display: grid; place-items: center; font-weight: 600; font-size: .85rem; letter-spacing: .05em; }
+    .t-card .who { font-weight: 600; color: var(--navy); font-size: .95rem; line-height: 1.3; }
+    .t-card .who span { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+
+    /* ---------- Difference ---------- */
+    .diff-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
+    .diff-grid h2 { margin: 18px 0 24px; }
+    .diff-grid .lead + .lead { margin-top: 16px; }
+    .diff-list { list-style: none; }
+    .diff-list li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .diff-list li:first-child { padding-top: 0; }
+    .diff-list .n { font-size: .8rem; font-weight: 600; color: var(--gold); letter-spacing: .15em; padding-top: 3px; }
+    .diff-list h3 { margin-bottom: 6px; }
+    .diff-list p { color: var(--muted); font-size: .95rem; }
+    .pull {
+      margin-top: 72px; padding: 44px; text-align: center;
+      background: var(--navy); color: var(--white); border-radius: var(--radius);
+      font-size: 1.25rem; font-weight: 500; line-height: 1.6;
+    }
+    .pull strong { color: var(--gold-soft); font-weight: 600; }
+
+    /* ---------- Guide ---------- */
+    .guide { background: var(--sand); }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; align-items: start; }
+    .guide-photo { position: sticky; top: 40px; }
+    .guide-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .guide-meta { margin-top: 26px; padding-left: 20px; border-left: 2px solid var(--gold); }
+    .guide-meta strong { display: block; color: var(--navy); font-size: 1.05rem; }
+    .guide-meta span { font-size: .88rem; color: var(--muted); }
+    .guide-copy h2 { margin: 18px 0 6px; }
+    .guide-copy .role { font-weight: 500; color: var(--navy); margin-bottom: 40px; }
+    .guide-copy h3 { font-size: 1.4rem; margin-bottom: 18px; }
+    .guide-copy p { color: #3b4556; margin-bottom: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 36px 0; border-top: 1px solid #d6cfc4; border-bottom: 1px solid #d6cfc4; }
+    .stats div { padding: 26px 10px; text-align: center; }
+    .stats div + div { border-left: 1px solid #d6cfc4; }
+    .stats strong { display: block; font-size: 2rem; font-weight: 700; color: var(--crimson); line-height: 1.1; }
+    .stats span { font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+    .guide-copy .closing { font-weight: 600; color: var(--navy); }
+
+    /* ---------- Transformation ---------- */
+    .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 980px; margin: 0 auto; }
+    .ba figure { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .ba img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .ba figcaption {
+      position: absolute; top: 20px; left: 20px;
+      background: var(--white); color: var(--navy);
+      padding: 7px 16px; border-radius: 2px;
+      font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .ba figure.after figcaption { background: var(--crimson); color: var(--white); }
+    .ba-note { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 18px; font-style: italic; }
+
+    /* ---------- Offer ---------- */
+    .offer { background: var(--offwhite); }
+    .offer-card {
+      max-width: 980px; margin: 0 auto; background: var(--white);
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+    }
+    .offer-side {
+      background: var(--navy); color: #c9d3de; padding: 56px 48px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .offer-photo { position: relative; margin: -56px -48px 34px; height: 300px; overflow: hidden; }
+    .offer-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.04); }
+    .offer-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, var(--navy) 100%); }
+    .offer-photo figcaption { position: absolute; z-index: 1; left: 48px; bottom: 16px; font-size: .78rem; color: var(--gold-soft); letter-spacing: .08em; }
+    .offer-side .eyebrow { color: var(--gold-soft); }
+    .offer-side h2 { color: var(--white); font-size: 2rem; margin: 18px 0 18px; }
+    .offer-side .tag { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); margin-top: 40px; }
+    .offer-main { padding: 56px 52px; }
+    .offer-main p.intro-line { font-weight: 600; color: var(--navy); margin-bottom: 22px; }
+    .checks { list-style: none; margin-bottom: 40px; }
+    .checks li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+    .checks li:last-child { border-bottom: 0; }
+    .checks svg { flex: none; margin-top: 4px; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--navy-deep); color: #8ea0b4; padding: 64px 0 40px; text-align: center; }
+    .site-footer .brand { color: var(--white); font-weight: 700; letter-spacing: .3em; font-size: .95rem; }
+    .site-footer .tagline { color: var(--gold-soft); font-size: .85rem; letter-spacing: .12em; margin-top: 6px; }
+    .site-footer .disc { max-width: 720px; margin: 32px auto 0; font-size: .78rem; line-height: 1.7; }
+    .site-footer .copy { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .72rem; letter-spacing: .12em; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      section { padding: 84px 0; }
+      .hero { padding: 28px 0 80px; }
+      .diff-grid, .guide-grid { grid-template-columns: 1fr; gap: 56px; }
+      .problem-list { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step, .step:nth-child(4), .step:nth-child(5) { grid-column: span 1; }
+      .step:nth-child(5) { grid-column: span 2; }
+      .guide-photo { position: static; max-width: 460px; }
+      .offer-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap, .wrap-narrow { padding: 0 20px; }
+      .problem-list, .t-grid, .steps { grid-template-columns: 1fr; }
+      .step:nth-child(5) { grid-column: span 1; }
+      .ba { grid-template-columns: 1fr; }
+      .t-card, .offer-main, .offer-side { padding: 36px 26px; }
+      .offer-photo { margin: -36px -26px 28px; height: 260px; }
+      .offer-photo figcaption { left: 26px; }
+      .vsl::before { inset: -8px; }
+      .vsl-play { width: 68px; height: 68px; }
+      .vsl-cover .label { font-size: .68rem; padding: 0 20px; text-align: center; }
+      .stats strong { font-size: 1.5rem; }
+      .pull { padding: 32px 24px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-head reveal">
+        <span class="eyebrow center">Feel Like Yourself Again</span>
+        <h1>The Heavyweight Health, Performance &amp; <span class="accent">Longevity</span> Program</h1>
+        <div class="pillars-inline">
+          <span>One System</span><span>Four Pillars</span><span>Six Weeks</span>
+        </div>
+      </div>
+
+      <!-- ===== VSL =====
+           Self-hosted: put your file in this folder and change the <source src> below (e.g. vsl.mp4).
+           Optional: add poster="your-thumbnail.jpg" to the <video> for a custom thumbnail.
+           YouTube / Vimeo / Wistia: replace the whole <video> element with the platform's <iframe>
+           embed code; it will fill the 16:9 frame automatically. -->
+      <div class="vsl reveal">
+        <div class="vsl-frame">
+          <video id="vsl" playsinline preload="metadata">
+            <source src="Hiking-B Roll-Standing with Sun Behind Him-Silhouette.mp4#t=4" type="video/mp4">
+          </video>
+          <button class="vsl-cover" id="vslCover" aria-label="Play video">
+            <span class="vsl-play">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <span class="label">Watch: Why another program won't get you there</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a href="#enroll" class="btn">Count Me In <span class="arrow">→</span></a>
+        <p class="lead">You've built a successful life. Taking care of yourself shouldn't require stepping away from it. A personalized approach to your health challenges, built for you and with you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow center">You won't get there with another program, diet or prescription</span>
+        <h2>You Don't Need Another&hellip;</h2>
+      </div>
+      <ul class="problem-list reveal">
+        <li><span class="x">✕</span><em>Restrictive meal plan</em></li>
+        <li><span class="x">✕</span><em>Calorie-counting app</em></li>
+        <li><span class="x">✕</span><em>Generic workout program</em></li>
+        <li><span class="x">✕</span><em>Supplement promising more energy</em></li>
+        <li><span class="x">✕</span><em>Sleep meds</em></li>
+        <li><span class="x">✕</span><em>Wellness trend to keep up with</em></li>
+      </ul>
+      <div class="problem-turn reveal">
+        <p>All of these are reasons why you still feel stuck.</p>
+        <h2>You Need a System That <span class="accent">Empathizes</span><br>With Your Schedule</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introducing -->
+  <section class="intro" id="program">
+    <div class="intro-bg">
+      <video src="Hiking-B Roll-Standing with Sun Behind Him-Silhouette.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow center">Introducing</span>
+        <h2>The Heavyweight Program</h2>
+        <p class="sub">A System Built <span class="accent">For</span> and <span class="accent">With</span> You</p>
+        <p>No generic solutions. No unrealistic expectations. Just a practical, personalized approach to your health challenges. The Heavyweight doesn't start by asking you to eat less, train harder, or overhaul your schedule. We start by understanding where you are, what's draining you, and what you want to feel capable of again.</p>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>We start by understanding you.</h3>
+          <p>Before recommending changes, we'll take the time to understand where you are, what you've tried, what's been getting in your way, and what you want to achieve.</p>
+          <p>Your starting point determines your priorities. There's no point solving the wrong problem.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>One connected approach. Not four separate projects.</h3>
+          <p>We look at stress, sleep, nutrition, and movement together.</p>
+          <p>Because when one area isn't being taken care of, the others feel the impact. Understanding these connections helps us address the bigger picture rather than chasing isolated improvements.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Fuel your body. Don't simply demand more from it.</h3>
+          <p>We'll explore whether you're getting the fuel, protein, rest, and recovery you need before assuming the answer is more restriction or more exercise.</p>
+          <p>The focus is on understanding your body's needs and supporting them with practical, sustainable habits.</p>
+        </div>
+        <div class="step">
+          <span class="num">04</span>
+          <h3>Build around your calendar, not an ideal week.</h3>
+          <p>Meetings, travel, family responsibilities, and demanding work schedules aren't going away. Your plan needs to work around them.</p>
+          <p>We'll develop realistic ways to eat, move, sleep, and recover within the life you actually lead, including your busiest weeks.</p>
+        </div>
+        <div class="step">
+          <span class="num">05</span>
+          <h3>Test it. Adjust it. Make it yours.</h3>
+          <p>Over six weeks, we'll put practical changes into action, see what works, and refine your personalized Heavyweight Plan.</p>
+          <p>We'll work together, making adjustments as you progress, so it becomes an approach that feels sustainable rather than overwhelming.</p>
+        </div>
+      </div>
+
+      <p class="intro-quote reveal">You leave with more than information. You leave with an approach you've helped build, shaped by your priorities and tested in your everyday life.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow center">Client Stories</span>
+        <h2>Real People. <span class="accent">Meaningful Changes.</span></h2>
+      </div>
+      <div class="t-grid">
+        <article class="t-card reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Working with Anthony to implement real lifestyle changes has been a turning point for me. Intermittent fasting has been a huge asset in helping me gain balance in my weight loss journey. It really isn't difficult to do, and I believe it's great for our body. It has been powerful to see the results firsthand. Beyond the physical changes, I have also found it to be a way to reset and clear both my body and my mind. I feel more balanced, more aligned, and more in control than I have in years."</blockquote>
+          <footer>
+            <div class="avatar">ME</div>
+            <div class="who">Media Executive<span>Heavyweight Client</span></div>
+          </footer>
+        </article>
+        <article class="t-card reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"I've really benefited from Anthony Scot's knowledge and practical approach to health and wellness. He has a great way of breaking down complex topics into simple, actionable steps—like how eating meals in a specific order can support digestion and weight management, or how managing blood sugar spikes can improve overall health. What I appreciate most is his focus on sustainable habits, including prioritizing protein, building muscle, and getting quality sleep. I highly recommend his work to anyone looking for realistic, science-informed guidance."</blockquote>
+          <footer>
+            <div class="avatar">CS</div>
+            <div class="who">C-Suite Executive<span>Heavyweight Client</span></div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Difference -->
+  <section class="difference">
+    <div class="wrap">
+      <div class="diff-grid">
+        <div class="reveal">
+          <span class="eyebrow">What Makes The Heavyweight Different</span>
+          <h2>You've built a successful life. Taking care of yourself shouldn't require stepping away from it.</h2>
+          <p class="lead">If you're feeling overwhelmed by conflicting health advice, unsure where to begin, or frustrated by approaches that haven't worked, you're not alone.</p>
+          <p class="lead">We start by understanding where you are right now, what's been getting in your way, and how to feel like yourself again.</p>
+        </div>
+        <ol class="diff-list reveal">
+          <li>
+            <span class="n">01</span>
+            <div>
+              <h3>We look beyond the symptoms.</h3>
+              <p>Instead of treating every health factor as a separate problem, we explore how stress, sleep, nutrition, and movement affect one another.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div>
+              <h3>We start with your reality.</h3>
+              <p>Your responsibilities, challenges, lifestyle, and current habits determine where we begin.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div>
+              <h3>We focus on sustainable changes.</h3>
+              <p>No extreme overhauls or unrealistic expectations. Just small, steady, impactful improvements that build over time.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <div>
+              <h3>We work with your life.</h3>
+              <p>Your career, travel, family commitments, and busiest weeks are all part of the equation.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="pull reveal">
+        Because lasting change doesn't require doing everything.<br>
+        <strong>It requires consistently doing what matters.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="guide" id="guide">
+    <div class="wrap guide-grid">
+      <div class="guide-photo reveal">
+        <img src="A05A5236.jpg" alt="Anthony Scot, Founder of The Heavyweight">
+        <div class="guide-meta">
+          <strong>Anthony Scot</strong>
+          <span>30+ Years in MedTech &amp; Biopharmaceuticals<br>Health Transformation Advocate</span>
+        </div>
+      </div>
+      <div class="guide-copy reveal">
+        <span class="eyebrow">Meet Your Guide</span>
+        <h2>Anthony Scot</h2>
+        <p class="role">Founder, The Heavyweight</p>
+
+        <h3>I've Been Where You Are.</h3>
+        <p>For more than 30 years, I built a successful career in the MedTech and biopharmaceutical industries, working to expand access to life-saving medicines and technologies around the world.</p>
+        <p>But despite my professional experience, I struggled with my own health. For nearly two decades, I navigated insulin resistance, prediabetes, intense career demands, and countless attempts at improving my wellbeing.</p>
+        <p>Eventually, chronic stress took its toll. My mental and physical health deteriorated, and my weight reached 420 pounds.</p>
+
+        <div class="stats">
+          <div><strong>30+</strong><span>Years in MedTech</span></div>
+          <div><strong>105 lbs</strong><span>Lost in 18–19 months</span></div>
+          <div><strong>2022</strong><span>The turning point</span></div>
+        </div>
+
+        <p>In 2022, a concerned conversation with a classmate at my business school reunion became my turning point. I stepped away from my career to prioritize my health.</p>
+        <p>Over the following 18–19 months, I lost 105 pounds. But my greatest transformation wasn't simply losing weight. It was learning to prioritize my wellbeing and approach my health as an interconnected system.</p>
+        <p class="closing">That's why I created The Heavyweight: to help others address the mental, physical, and nutritional demands that can quietly diminish our quality of life, and build a healthier path forward.</p>
+        <a href="#enroll" class="btn" style="margin-top: 18px;">Count Me In <span class="arrow">→</span></a>
+        <p class="btn-note">Get inspired on your journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transformation -->
+  <section class="transformation" id="results">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow center">Everything You Need to Start Your Reset</span>
+        <h2>Your Transformation <span class="accent">Starts Here</span></h2>
+      </div>
+      <div class="ba reveal">
+        <figure>
+          <img src="Untitled Design (3).png" alt="Anthony before The Heavyweight">
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure class="after">
+          <img src="Untitled Design (2).png" alt="Anthony after The Heavyweight">
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+      <p class="ba-note">Anthony's individual transformation. Results vary.</p>
+    </div>
+  </section>
+
+  <!-- Offer -->
+  <section class="offer" id="enroll">
+    <div class="wrap">
+      <div class="offer-card reveal">
+        <div class="offer-side">
+          <div>
+            <figure class="offer-photo">
+              <img src="hero.jpg" alt="Anthony Scot">
+              <figcaption>Anthony Scot · Founder, The Heavyweight</figcaption>
+            </figure>
+            <span class="eyebrow">The Heavyweight Reset</span>
+            <h2>Get access to the complete six-week Heavyweight Reset.</h2>
+            <p>One system. Four pillars. Six weeks, designed around the life you actually lead.</p>
+          </div>
+          <p class="tag">Health · Performance · Longevity</p>
+        </div>
+        <div class="offer-main">
+          <p class="intro-line">Your enrollment includes:</p>
+          <ul class="checks">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b89151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Six weeks of direct guidance</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b89151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Access to the Heavyweight community</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b89151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>100+ healthy recipes</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b89151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Personalized workout and nutrition plans</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b89151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Weekly one-on-one calls and ongoing support</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b89151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>A personalized Heavyweight Plan that evolves with you</li>
+          </ul>
+          <a href="#enroll" class="btn">Count Me In <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="brand">THE HEAVYWEIGHT</div>
+      <div class="tagline">Health. Performance. Longevity.</div>
+      <p class="disc">Educational wellness program only. Not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional regarding individual medical needs. Results vary.</p>
+      <p class="copy">© 2026 THE HEAVYWEIGHT LLC | ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // VSL: hide the cover and play on click (skipped automatically if an iframe embed is used)
+    const vsl = document.getElementById('vsl');
+    const cover = document.getElementById('vslCover');
+    if (!vsl) cover.remove();
+    else cover.addEventListener('click', () => {
+      cover.classList.add('hide');
+      vsl.controls = true;
+      vsl.currentTime = 0;
+      vsl.play();
+    });
+  </script>
+</body>
+</html>
